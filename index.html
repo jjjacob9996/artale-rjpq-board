@@ -6,18 +6,26 @@
 <title>霧港研究所 ｜ Artale RJPQ 路線筆記</title>
 <style>
 :root{color-scheme:light;font:16px/1.5 Inter,"Microsoft JhengHei",system-ui,sans-serif;color:#183338;background:#edf2ef;--line:#cdd9d4;--ink:#153b3b;--quiet:#526966}
-*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{border:1px solid var(--line);border-radius:8px;background:white;padding:.5rem .8rem;font-weight:650}button:hover:enabled{filter:brightness(.95)}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #076dcd;outline-offset:2px}h1,h2,p{margin:0}h1{font-size:clamp(1.55rem,4vw,2.35rem);letter-spacing:.04em}h2{font-size:1.18rem}header{background:#122e34;color:white;border-bottom:4px solid #68c4a8}.wrap{width:min(1040px,calc(100% - 32px));margin:auto}.mast{padding:24px 0;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:15px}.badge{background:#a8ead4;color:#163c39;width:48px;height:48px;border-radius:13px;display:grid;place-items:center}.badge svg{width:30px}.eyebrow,.mono{font-family:"IBM Plex Mono",Consolas,monospace}.eyebrow{letter-spacing:.12em;font-size:.77rem;font-weight:700;color:#98dbc9}.help{border-color:#52716e;color:#e4f4ed;background:transparent;white-space:nowrap}main.wrap{padding-block:22px 38px;display:grid;grid-template-columns:minmax(0,1fr) 304px;align-items:start;gap:18px}.card{border:1px solid var(--line);border-radius:14px;background:#fcfefb;box-shadow:0 2px 5px #163e3610;overflow:hidden}.board{padding:18px}.top,.line,.sectiontitle{display:flex;align-items:center;justify-content:space-between;gap:8px}.muted,small{color:var(--quiet);font-size:.84rem}.mode{display:flex;background:#edf2ee;border:1px solid var(--line);padding:3px;border-radius:9px}.mode button{border:none;background:transparent;font-size:.87rem;padding:5px 9px}.mode button[aria-pressed=true],.primary{color:white;background:#17574e}.grid{margin-top:16px;display:grid;grid-template-columns:34px repeat(4,minmax(0,1fr));gap:5px 6px;align-items:stretch}.door-1{--wash:#d3f1e5;--edge:#87c7ac;--strong:#1d694d}.door-2{--wash:#ffe9c2;--edge:#dfb875;--strong:#855519}.door-3{--wash:#e5def9;--edge:#b9a6de;--strong:#64518a}.door-4{--wash:#ffdfda;--edge:#dda19a;--strong:#924f48}.head{text-align:center;font-size:.8rem;color:var(--strong);font-weight:750;padding:3px}.level{align-self:center;font:700 .83rem Consolas,monospace;color:#476460}.cell{min-width:0;min-height:36px;background:var(--wash);color:var(--strong);border:1px solid var(--edge);border-radius:7px;padding:3px;display:flex;gap:2px;flex-wrap:wrap;align-content:center;align-items:center;justify-content:center;touch-action:manipulation;user-select:none}.cell.has-pass{box-shadow:inset 0 0 0 1px var(--strong)}.idle{width:7px;height:7px;border-radius:2px;border:1px solid var(--strong);opacity:.45}.tag{max-width:100%;background:#fff;color:#203633;border-radius:4px;padding:1px 4px;border-left:4px solid var(--player);line-height:1.4;font-size:.75rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.boardfoot{border-top:1px solid var(--line);margin-top:15px;padding-top:12px;color:var(--quiet);font-size:.84rem}.side{display:grid;gap:14px}.panel{padding:17px}.sectiontitle{margin-bottom:12px}.state{font-size:.76rem;background:#e2eee7;color:#345a4b;border-radius:20px;padding:3px 8px;font-weight:700}label{display:block;font-size:.85rem;color:var(--quiet);margin:10px 0 4px}input,select{border:1px solid var(--line);border-radius:7px;background:white;padding:7px 9px;min-width:0;width:100%}.field{display:flex;gap:5px}.field button{flex:none}.wide{width:100%;margin-top:9px}.member{display:flex;align-items:center;gap:8px;padding:5px 0;overflow-wrap:anywhere}.swatch{width:12px;height:12px;border-radius:50%;background:var(--player);border:1px solid #0002;flex:none}.route{width:100%;text-align:left;border:0;border-radius:0;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 0;background:transparent}.route strong{font:700 .96rem Consolas,monospace;letter-spacing:.035em}.note{margin-top:7px;font-size:.82rem;color:var(--quiet)}.status{margin-top:7px;font-size:.88rem;color:#245648;overflow-wrap:anywhere}.danger{color:#8e413c}.quietbtn{color:var(--quiet);background:transparent;font-size:.85rem}.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.roomcode{margin-top:8px;display:block;font:700 1.2rem monospace;letter-spacing:.08em}dialog{border:1px solid var(--line);border-radius:15px;padding:22px;max-width:min(420px,92vw);color:inherit;background:#fcfefb}dialog::backdrop{background:#0a252c75}dialog p{margin:12px 0}.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#122e34;color:white;border-radius:9px;padding:8px 16px;z-index:2;text-align:center}.toast:empty{display:none}[hidden]{display:none!important}
+*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{border:1px solid var(--line);border-radius:8px;background:white;padding:.5rem .8rem;font-weight:650}button:hover:enabled{filter:brightness(.95)}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #076dcd;outline-offset:2px}h1,h2,p{margin:0}h1{font-size:clamp(1.55rem,4vw,2.35rem);letter-spacing:.04em}h2{font-size:1.18rem}header{background:#122e34;color:white;border-bottom:4px solid #68c4a8}.wrap{width:min(1040px,calc(100% - 32px));margin:auto}.mast{padding:24px 0;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:15px}.badge{background:#a8ead4;color:#163c39;width:48px;height:48px;border-radius:13px;display:grid;place-items:center}.badge svg{width:30px}.eyebrow,.mono{font-family:"IBM Plex Mono",Consolas,monospace}.eyebrow{letter-spacing:.12em;font-size:.77rem;font-weight:700;color:#98dbc9}.help{border-color:#52716e;color:#e4f4ed;background:transparent;white-space:nowrap}main.wrap{padding-block:22px 38px;display:grid;grid-template-columns:minmax(0,1fr) 304px;align-items:start;gap:18px}.card{border:1px solid var(--line);border-radius:14px;background:#fcfefb;box-shadow:0 2px 5px #163e3610;overflow:hidden}.board{padding:18px}.top,.line,.sectiontitle{display:flex;align-items:center;justify-content:space-between;gap:8px}.muted,small{color:var(--quiet);font-size:.84rem}.mode{display:flex;background:#edf2ee;border:1px solid var(--line);padding:3px;border-radius:9px}.mode button{border:none;background:transparent;font-size:.87rem;padding:5px 9px}.mode button[aria-pressed=true],.primary{color:white;background:#17574e}.grid{margin-top:16px;display:grid;grid-template-columns:34px repeat(4,minmax(0,1fr));gap:5px 6px;align-items:stretch}.head{text-align:center;font-size:.8rem;color:#476460;font-weight:750;padding:3px}
+.level{align-self:center;font:700 .83rem Consolas,monospace;color:#476460}
+.cell{min-width:0;min-height:36px;padding:0;display:grid;grid-auto-rows:minmax(22px,1fr);background:#fff;color:var(--ink);border:1px solid #b7c8c2;border-radius:7px;overflow:hidden;touch-action:manipulation;user-select:none}
+.cell:hover:enabled{filter:none;border-color:#4d7067}
+.tag{min-width:0;display:grid;align-content:center;justify-items:stretch;background:var(--player);color:white;padding:2px 4px;line-height:1.35;font-size:.82rem}
+.tag+.tag{border-top:1px solid #ffffff80}
+.tag span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.color-field{display:flex;align-items:center;gap:9px}.color-field .swatch{width:22px;height:22px;border-radius:6px}
+.boardfoot{border-top:1px solid var(--line);margin-top:15px;padding-top:12px;color:var(--quiet);font-size:.84rem}.side{display:grid;gap:14px}.panel{padding:17px}.sectiontitle{margin-bottom:12px}.state{font-size:.76rem;background:#e2eee7;color:#345a4b;border-radius:20px;padding:3px 8px;font-weight:700}label{display:block;font-size:.85rem;color:var(--quiet);margin:10px 0 4px}input,select{border:1px solid var(--line);border-radius:7px;background:white;padding:7px 9px;min-width:0;width:100%}.field{display:flex;gap:5px}.field button{flex:none}.wide{width:100%;margin-top:9px}.member{display:flex;align-items:center;gap:8px;padding:5px 0;overflow-wrap:anywhere}.swatch{width:12px;height:12px;border-radius:50%;background:var(--player);border:1px solid #0002;flex:none}.route{width:100%;text-align:left;border:0;border-radius:0;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 0;background:transparent}.route strong{font:700 .96rem Consolas,monospace;letter-spacing:.035em}.note{margin-top:7px;font-size:.82rem;color:var(--quiet)}.status{margin-top:7px;font-size:.88rem;color:#245648;overflow-wrap:anywhere}.danger{color:#8e413c}.quietbtn{color:var(--quiet);background:transparent;font-size:.85rem}.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.roomcode{margin-top:8px;display:block;font:700 1.2rem monospace;letter-spacing:.08em}dialog{border:1px solid var(--line);border-radius:15px;padding:22px;max-width:min(420px,92vw);color:inherit;background:#fcfefb}dialog::backdrop{background:#0a252c75}dialog p{margin:12px 0}.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#122e34;color:white;border-radius:9px;padding:8px 16px;z-index:2;text-align:center}.toast:empty{display:none}[hidden]{display:none!important}
 @media(max-width:820px){main.wrap{grid-template-columns:minmax(0,1fr) 265px;gap:10px}.board,.panel{padding:12px}.grid{column-gap:4px}}
 @media(max-width:650px){.wrap{width:calc(100% - 20px)}.mast{padding:13px 0}.badge{width:39px;height:39px}.brand{gap:9px}main.wrap{grid-template-columns:1fr;padding-top:10px}.side{gap:10px}.grid{grid-template-columns:30px repeat(4,minmax(0,1fr));margin-top:10px}.cell{min-height:36px}.eyebrow{font-size:.68rem}.help{font-size:.82rem}.boardfoot{margin-top:10px}.panel{padding:15px}}
 </style>
 </head>
 <body>
 <header><div class="wrap mast"><div class="brand"><div class="badge" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M11 3h10m-8 0v10L5 25q-1 3 3 3h16q4 0 3-3l-8-12V3M9 20h14"/><circle cx="15" cy="24" r="1"/><path d="M15 16h2"/></svg></div><div><div class="eyebrow">ARTALE / RJPQ</div><h1>霧港研究所</h1></div></div><button class="help" id="help">操作說明</button></div></header>
-<main class="wrap"><section class="card board"><div class="top"><h2>樓層路線板</h2><div class="mode" aria-label="點擊標記模式"><button id="pass" aria-pressed="true">○ 通路</button><button id="dead" aria-pressed="false">× 死路</button></div></div><div class="grid" id="grid" aria-label="十層門位"></div><div class="boardfoot">點格子放置目前的標記，再點一次取消。右鍵可直接標死路。</div></section>
+<main class="wrap"><section class="card board"><div class="top"><h2>樓層路線板</h2><div class="mode" aria-label="點擊標記模式"><button id="pass" aria-pressed="true">○ 通路</button><button id="dead" aria-pressed="false">× 死路</button></div></div><div class="grid" id="grid" aria-label="十層門位"></div><div class="boardfoot">點白格填入你的顏色，再點一次取消。右鍵可直接標死路。</div></section>
 <aside class="side"><section class="card panel"><div class="sectiontitle"><h2>隊伍房間</h2><span class="state" id="state">單人模式</span></div><div id="lobby"><button class="primary wide" id="host">建立房間</button><label for="code">加入隊友的房間</label><form class="field" id="joinForm"><input id="code" placeholder="房號或邀請連結" autocomplete="off" required><button>加入</button></form></div><div id="room" hidden><small>房號</small><output class="roomcode" id="roomcode"></output><div class="actions"><button id="invite">複製邀請連結</button><button id="leave" class="quietbtn">離開</button></div></div><div class="status" id="status" role="status"></div></section>
-<section class="card panel"><div class="sectiontitle"><h2>隊員</h2><span class="muted mono" id="count"></span></div><div id="members"></div><form id="profile"><label for="name">你的暱稱</label><div class="field"><input id="name" maxlength="12" autocomplete="off" required><button>套用</button></div><label for="color">標記顏色</label><select id="color"></select></form></section>
+<section class="card panel"><div class="sectiontitle"><h2>隊員</h2><span class="muted mono" id="count"></span></div><div id="members"></div><form id="profile"><label for="name">你的暱稱</label><div class="field"><input id="name" maxlength="12" autocomplete="off" required><button>套用</button></div><label for="color">我的格子顏色</label><div class="color-field"><span class="swatch" id="mySwatch" aria-hidden="true"></span><select id="color"></select></div></form></section>
 <section class="card panel"><div class="sectiontitle"><h2>路線總覽</h2><span class="muted">1F → 10F</span></div><div id="routes"></div><p class="note">點路線可複製。短線表示尚未確定的門位。</p><button id="clear" class="quietbtn wide">清空我的標記</button></section></aside></main>
-<dialog id="guide"><h2>操作說明</h2><p>從 1F 往上記錄。四欄依序是第 1、2、3、4 門，每欄有固定顏色。</p><p>選「○ 通路」或「× 死路」後點格子。每人每層可選一個通路、記錄多個死路。再次點擊同一標記可取消。</p><p>房主建立房間後，把邀請連結傳給隊友，最多 8 人。連線期間請保持房主分頁開啟。離開房間會回到自己的單人筆記。</p><p>總覽會依個人標記推算路線。恰好四人時，也會用其他三人已確定的門位推算剩餘門位。</p><form method="dialog"><button class="primary wide">知道了</button></form></dialog>
+<dialog id="guide"><h2>操作說明</h2><p>從 1F 往上記錄。空格是白色，點一下會填入你的顏色。在「我的格子顏色」換色，已標記的格子也會更新。多人標記同一格時，會分行顯示各自的顏色與暱稱。</p><p>選「○ 通路」或「× 死路」後點格子。每人每層可選一個通路、記錄多個死路。再次點擊同一標記可取消。</p><p>房主建立房間後，把邀請連結傳給隊友，最多 8 人。連線期間請保持房主分頁開啟。離開房間會回到自己的單人筆記。</p><p>總覽會依個人標記推算路線。恰好四人時，也會用其他三人已確定的門位推算剩餘門位。</p><form method="dialog"><button class="primary wide">知道了</button></form></dialog>
 <div class="toast" id="toast" role="status"></div>
 <script>
 'use strict';
@@ -55,11 +63,11 @@ function toast(message){$('toast').textContent=message;clearTimeout(toastTimer);
 async function copy(value){try{await navigator.clipboard.writeText(value);toast('已複製');}catch{window.prompt('請複製以下內容',value);}}
 function buildGrid(){
  const grid=$('grid');grid.append(el('span','head','樓'));
- for(const d of doors)grid.append(el('div','head door-'+d,'門 '+d));
+ for(const d of doors)grid.append(el('div','head','門 '+d));
  for(let f=9;f>=0;f--){
   grid.append(el('div','level',(f+1)+'F'));
   for(const d of doors){
-   const btn=el('button','cell door-'+d);btn.type='button';
+   const btn=el('button','cell');btn.type='button';
    btn.addEventListener('click',()=>act({type:'mark',f,d,kind:mode}));
    btn.addEventListener('contextmenu',e=>{e.preventDefault();act({type:'mark',f,d,kind:'dead'});});
    grid.append(btn);cells.push({f,d,btn});
@@ -69,16 +77,15 @@ function buildGrid(){
 function render(){
  const all=Array.from(players.values()), me=players.get(self);
  for(const {f,d,btn} of cells){
-  btn.replaceChildren();const labels=[];let passed=false;
+  btn.replaceChildren();const labels=[];
   for(const p of all){
    const row=p.marks[f], pass=row.pass===d;
    if(!pass && !row.dead.includes(d))continue;
-   passed ||= pass;
-   const tag=el('span','tag',(pass?'○ ':'× ')+p.name);
-   tag.style.setProperty('--player',colors[p.color]);btn.append(tag);labels.push(tag.textContent);
+   const label=(pass?'○ ':'× ')+p.name;
+   const tag=el('span','tag');tag.style.setProperty('--player',colors[p.color]);
+   tag.append(el('span','',label));btn.append(tag);labels.push(label);
   }
-  if(!labels.length)btn.append(el('span','idle'));
-  btn.classList.toggle('has-pass',passed);btn.disabled=!me;
+  btn.disabled=!me;
   btn.setAttribute('aria-label',(f+1)+'樓，第'+d+'門，'+(labels.join('、')||'尚無標記'));
  }
  $('members').replaceChildren();$('routes').replaceChildren();
@@ -90,7 +97,7 @@ function render(){
  }
  $('count').textContent=players.size+(role==='solo'?' 人':' / 8');
  if(me && document.activeElement!==$('name'))$('name').value=me.name;
- if(me)$('color').value=String(me.color);
+ if(me){$('color').value=String(me.color);$('mySwatch').style.setProperty('--player',colors[me.color]);}
  $('clear').disabled=!me;$('state').textContent=({solo:'單人模式',host:'房主',guest:'已連線',pending:'連線中'})[role];
  $('lobby').hidden=role!=='solo';$('room').hidden=role==='solo';$('roomcode').textContent=activeCode;
  $('invite').disabled=!['host','guest'].includes(role);
@@ -140,7 +147,8 @@ function hostGuest(c,ticket){
    if(msg.type!=='hello' || !validName(msg.name) || !validColor(msg.color)){c.close();return;}
    if(players.size>=8 || players.has(c.peer)){c.send({type:'full'});return;}
    const used=new Set(Array.from(players.values(),p=>p.color));
-   const color=used.has(msg.color)?colors.findIndex((_,i)=>!used.has(i)):msg.color;
+   const free=colors.findIndex((_,i)=>!used.has(i));
+   const color=msg.preferred===false && used.has(msg.color) && free>=0 ? free : msg.color;
    players.set(c.peer,freshPlayer(msg.name.trim(),color));guests.set(c.peer,c);admitted=true;clearTimeout(expire);
   }else if(guests.get(c.peer)!==c || !apply(c.peer,msg))return;
   broadcast();render();
@@ -164,7 +172,7 @@ async function connect(host,code){
    if(ticket!==attempt)return;
    if(host){clearTimeout(timer);self='host';role='host';players=new Map([[self,freshPlayer(solo.name,solo.color)]]);history.replaceState(null,'','#'+code);$('status').textContent='房間已建立，可以邀請隊友。';render();return;}
    self=id;const c=peer.connect(prefix+code,{reliable:true});upstream=c;
-   c.on('open',()=>{if(ticket===attempt)c.send({type:'hello',name:solo.name,color:solo.color});});
+   c.on('open',()=>{if(ticket===attempt)c.send({type:'hello',name:solo.name,color:solo.color,preferred:solo.choseColor===true});});
    c.on('close',()=>fail('與房主的連線已結束，已回到單人筆記。'));c.on('error',()=>fail('無法連上房主，請重新加入。'));
    c.on('data',msg=>{
     if(ticket!==attempt || !msg)return;if(msg.type==='full'){fail('房間已滿，請加入其他房間。');return;}
@@ -178,7 +186,7 @@ async function connect(host,code){
 for(const [i,name] of colorNames.entries())$('color').add(new Option(name,i));
 for(const kind of ['pass','dead'])$(kind).onclick=()=>{mode=kind;for(const k of ['pass','dead'])$(k).setAttribute('aria-pressed',String(k===kind));};
 $('profile').onsubmit=e=>{e.preventDefault();const name=$('name').value.trim();if(validName(name))act({type:'profile',name,color:Number($('color').value)});};
-$('color').onchange=()=>{const p=players.get(self);if(p)act({type:'profile',name:p.name,color:Number($('color').value)});};
+$('color').onchange=()=>{const p=players.get(self);if(!p)return;solo.choseColor=true;act({type:'profile',name:p.name,color:Number($('color').value)});};
 $('clear').onclick=()=>{if(confirm('清空你在這一局的全部標記？'))act({type:'clear'});};
 $('host').onclick=()=>connect(true,makeCode());$('leave').onclick=()=>{if(role!=='host' || confirm('結束房間並中斷所有隊員連線？'))closeRoom();};
 $('joinForm').onsubmit=e=>{e.preventDefault();const code=parseCode($('code').value);if(code)connect(false,code);else $('status').textContent='請輸入 8 碼房號，或貼上完整邀請連結。';};
