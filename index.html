@@ -24,8 +24,9 @@
 <main class="wrap"><section class="card board"><div class="top"><h2>樓層路線板</h2><div class="mode" aria-label="點擊標記模式"><button id="pass" aria-pressed="true">○ 通路</button><button id="dead" aria-pressed="false">× 死路</button></div></div><div class="grid" id="grid" aria-label="十層門位"></div><div class="boardfoot">點白格填入你的顏色，再點一次取消。右鍵可直接標死路。</div></section>
 <aside class="side"><section class="card panel"><div class="sectiontitle"><h2>隊伍房間</h2><span class="state" id="state">單人模式</span></div><div id="lobby"><button class="primary wide" id="host">建立房間</button><label for="code">加入隊友的房間</label><form class="field" id="joinForm"><input id="code" placeholder="房號或邀請連結" autocomplete="off" required><button>加入</button></form></div><div id="room" hidden><small>房號</small><output class="roomcode" id="roomcode"></output><div class="actions"><button id="invite">複製邀請連結</button><button id="leave" class="quietbtn">離開</button></div></div><div class="status" id="status" role="status"></div></section>
 <section class="card panel"><div class="sectiontitle"><h2>隊員</h2><span class="muted mono" id="count"></span></div><div id="members"></div><form id="profile"><label for="name">你的暱稱</label><div class="field"><input id="name" maxlength="12" autocomplete="off" required><button>套用</button></div><label for="color">我的格子顏色</label><div class="color-field"><span class="swatch" id="mySwatch" aria-hidden="true"></span><select id="color"></select></div></form></section>
-<section class="card panel"><div class="sectiontitle"><h2>路線總覽</h2><span class="muted">1F → 10F</span></div><div id="routes"></div><p class="note">點路線可複製。短線表示尚未確定的門位。</p><button id="clear" class="quietbtn wide">清空我的標記</button></section></aside></main>
+<section class="card panel"><div class="sectiontitle"><h2>路線總覽</h2><span class="muted">1F → 10F</span></div><div id="routes"></div><p class="note">點路線可複製。短線表示尚未確定的門位。</p><button id="clear" class="quietbtn wide">清空我的標記</button><button id="clearAll" class="danger wide" disabled>取消全部標記</button></section></aside></main>
 <dialog id="guide"><h2>操作說明</h2><p>從 1F 往上記錄。空格是白色，點一下會填入你的顏色。在「我的格子顏色」換色，已標記的格子也會更新。多人標記同一格時，會分行顯示各自的顏色與暱稱。</p><p>選「○ 通路」或「× 死路」後點格子。每人每層可選一個通路、記錄多個死路。再次點擊同一標記可取消。</p><p>房主建立房間後，把邀請連結傳給隊友，最多 8 人。連線期間請保持房主分頁開啟。離開房間會回到自己的單人筆記。</p><p>總覽會依個人標記推算路線。恰好四人時，也會用其他三人已確定的門位推算剩餘門位。</p><form method="dialog"><button class="primary wide">知道了</button></form></dialog>
+<dialog id="resetDialog" aria-labelledby="resetTitle"><h2 id="resetTitle">取消全部標記？</h2><p id="resetDetail"></p><form method="dialog" class="actions"><button autofocus>保留標記</button><button id="confirmReset" type="button" class="danger">確認清空</button></form></dialog>
 <div class="toast" id="toast" role="status"></div>
 <script>
 'use strict';
@@ -98,6 +99,9 @@ function render(){
  $('count').textContent=players.size+(role==='solo'?' 人':' / 8');
  if(me && document.activeElement!==$('name'))$('name').value=me.name;
  if(me){$('color').value=String(me.color);$('mySwatch').style.setProperty('--player',colors[me.color]);}
+ $('clear').hidden=role==='solo' || role==='pending';
+ $('clearAll').hidden=role!=='solo' && role!=='host';
+ $('clearAll').disabled=!all.some(p=>p.marks.some(row=>row.pass || row.dead.length));
  $('clear').disabled=!me;$('state').textContent=({solo:'單人模式',host:'房主',guest:'已連線',pending:'連線中'})[role];
  $('lobby').hidden=role!=='solo';$('room').hidden=role==='solo';$('roomcode').textContent=activeCode;
  $('invite').disabled=!['host','guest'].includes(role);
@@ -119,6 +123,7 @@ function act(msg){
  if(apply(self,msg)){if(role==='host')broadcast();else saveSolo();render();}
 }
 function closeRoom(message=''){
+ if($('resetDialog').open)$('resetDialog').close();
  ++attempt;clearTimeout(timer);const old=endpoint;endpoint=null;upstream=null;guests.clear();
  self='solo';role='solo';players=new Map([[self,solo]]);activeCode='';
  if(old && !old.destroyed)old.destroy();
@@ -187,6 +192,18 @@ for(const [i,name] of colorNames.entries())$('color').add(new Option(name,i));
 for(const kind of ['pass','dead'])$(kind).onclick=()=>{mode=kind;for(const k of ['pass','dead'])$(k).setAttribute('aria-pressed',String(k===kind));};
 $('profile').onsubmit=e=>{e.preventDefault();const name=$('name').value.trim();if(validName(name))act({type:'profile',name,color:Number($('color').value)});};
 $('color').onchange=()=>{const p=players.get(self);if(!p)return;solo.choseColor=true;act({type:'profile',name:p.name,color:Number($('color').value)});};
+$('clearAll').onclick=()=>{
+ if(role!=='solo' && role!=='host')return;
+ $('resetDetail').textContent=role==='host'?'清空這個房間所有隊員在 1F 到 10F 的通路與死路？清空後無法復原。':'清空 1F 到 10F 的所有通路與死路？清空後無法復原。';
+ $('resetDialog').showModal();
+};
+$('confirmReset').onclick=()=>{
+ if(!$('resetDialog').open || (role!=='solo' && role!=='host'))return;
+ $('resetDialog').close();
+ for(const player of players.values())player.marks=emptyMarks();
+ if(role==='host')broadcast();else saveSolo();
+ render();toast('已取消全部標記');
+};
 $('clear').onclick=()=>{if(confirm('清空你在這一局的全部標記？'))act({type:'clear'});};
 $('host').onclick=()=>connect(true,makeCode());$('leave').onclick=()=>{if(role!=='host' || confirm('結束房間並中斷所有隊員連線？'))closeRoom();};
 $('joinForm').onsubmit=e=>{e.preventDefault();const code=parseCode($('code').value);if(code)connect(false,code);else $('status').textContent='請輸入 8 碼房號，或貼上完整邀請連結。';};
